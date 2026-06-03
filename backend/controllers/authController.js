@@ -1,4 +1,4 @@
-import User from "../models/User.js";
+import User from "../../models/User.js";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken"
 import dotenv from "dotenv"
@@ -67,6 +67,13 @@ export const login = async (req,res) => {
                 expiresIn:"1d",
             }
         )
+        res.cookie("token", token, {
+            httpOnly: true,
+            secure: false, // true in production (HTTPS)
+            sameSite: "strict",
+            maxAge: 24 * 60 * 60 * 1000, // 1 day
+        });
+
         res.status(200).json(
             {
                 message:"Login successful",
@@ -88,7 +95,14 @@ export const getProfile = async (req,res) => {
         const user = await User.findById(
             req.user.userId
         ).select("-password")
-
+        
+        if(!user){
+            return res.status(404).json(
+                {
+                    message:"User not found",
+                }
+            )
+        }
         res.status(200).json(user);
     } catch (error) {
         res.status(500).json(
@@ -98,3 +112,16 @@ export const getProfile = async (req,res) => {
         )
     }
 }
+
+export const logout = async (req, res) => {
+  try {
+    res.clearCookie("token");
+    return res.status(200).json({
+      message: "Logged out successfully",
+    });
+  } catch (error) {
+    return res.status(500).json({
+      message: error.message,
+    });
+  }
+};

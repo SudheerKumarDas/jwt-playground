@@ -10,7 +10,7 @@ export const protectRoute = async(req,res,next) => {
                 }
             )
         }
-        const token = authHeader.split(" ")[1];
+        const token = req.cookies.token || authHeader.split(" ")[1];
 
         const decoded = jwt.verify(
             token,
