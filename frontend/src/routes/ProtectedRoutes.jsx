@@ -1,7 +1,15 @@
+import { Navigate } from "react-router-dom"
 
-function ProtectedRoutes() {
+function ProtectedRoutes({children}) {
+  const token = localStorage.getItem("token");
+
+  if(!token){
+    return <Navigate to="/login" />
+  }
   return (
-    <div>ProtectedRoutes</div>
+    <div>
+          {children}
+    </div>
   )
 }
 

@@ -4,8 +4,8 @@ import dotenv from "dotenv"
 import cors from "cors"
 import cookieParser from "cookie-parser";
 
-import { connectDB } from "./backend/config/db.js";
-import authRoutes from "./backend/routes/authRoutes.js"
+import { connectDB } from "./config/db.js";
+import authRoutes from "./routes/authRoutes.js"
 
 dotenv.config();
 
