@@ -27,8 +27,8 @@ function Profile() {
       <h2>Profile Page</h2>
       { user && (
         <>
-            <p>Username:{user.username}</p>
-            <p>Email:{user.email}</p> 
+            <p>Name : {user.name}</p>
+            <p>Email : {user.email}</p> 
         </>
       )
       }
